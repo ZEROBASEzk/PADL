@@ -564,7 +564,7 @@ class MakeLedger:
 
         if not self.bank_comm.is_online:  # the default is local
             for bank_add in self.bank_comm.banks:
-                self.zero_line[bank_add.id] = bank_add.initial_assets_cell  # update zero line for added asset
+                # self.zero_line[bank_add.id] = bank_add.initial_assets_cell  # update zero line for added asset
                 assert bank_add.approve_tx(distributed_tx, self), "Bank doesn't consent to Tx"
                 bank_add.new_tx_info = True
         else:
